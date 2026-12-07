@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: jdx/mise-action@v4
+      - uses: jdx/mise-action@v5
       - name: Install system packages
         run: sudo apt-get update && mise bootstrap packages apply --yes
       - uses: jdx/mr-boxington-action@v1
@@ -37,7 +37,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: jdx/mise-action@v4
+      - uses: jdx/mise-action@v5
       # Publishing builds each crate from its package: sane-sys needs libsane.
       - name: Install system packages
         run: sudo apt-get update && mise bootstrap packages apply --yes
@@ -64,7 +64,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: jdx/mise-action@v4
+      - uses: jdx/mise-action@v5
       # The semver check builds the documentation: libclang for bindgen.
       - name: Install system packages
         run: sudo apt-get update && mise bootstrap packages apply --yes
